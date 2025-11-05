@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menvo</title>
+    <style>
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+          }
+
+          body {
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow-x: hidden;
+          }
+
+          header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 1s ease;
+          }
+
+          header h1 {
+            font-size: 28px;
+            letter-spacing: 2px;
+            color: #00d9ff;
+          }
+
+          nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+          }
+
+          nav a:hover {
+            color: #00d9ff;
+            text-shadow: 0 0 10px #00d9ff;
+          }
+
+          main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            padding: 80px 20px 0;
+            animation: fadeIn 2s ease;
+          }
+
+          .product {
+            position: relative;
+            margin-top: 40px;
+          }
+
+          .product img {
+            width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.5);
+            animation: float 4s ease-in-out infinite;
+            transition: transform 0.3s ease;
+          }
+
+          .product img:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 0 60px rgba(0, 217, 255, 0.8);
+          }
+
+          .main-text {
+            margin-top: 30px;
+            font-size: 24px;
+            max-width: 600px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1.5s ease forwards 1s;
+          }
+
+          footer {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 14px;
+            backdrop-filter: blur(8px);
+            animation: fadeInUp 1s ease;
+          }
+
+          /* --- Animations --- */
+          @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+          }
+
+          @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+          }
+
+          @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+
+          @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+
+          @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+
+          /* Responsive */
+          @media (max-width: 768px) {
+            header {
+              padding: 15px 30px;
+            }
+            header h1 {
+              font-size: 22px;
+            }
+            .product img {
+              width: 220px;
+            }
+            .main-text {
+              font-size: 18px;
+            }
+          }
+          /* Default (for desktop) */
+      body {
+        font-size: 18px;
+      }
+
+      /* Tablet screens (below 1024px) */
+      @media (max-width: 1024px) {
+        body {
+          font-size: 16px;
+        }
+        .product img {
+          width: 250px;
+        }
+      }
+
+      /* Mobile screens (below 768px) */
+      @media (max-width: 768px) {
+        body {
+          font-size: 14px;
+        }
+        .product img {
+          width: 200px;
+        }
+        header {
+          flex-direction: column;
+        }
+        nav a {
+          display: block;
+          margin: 8px 0;
+        }
+      }
+
+      /* Small phones (below 480px) */
+      @media (max-width: 480px) {
+        body {
+          font-size: 12px;
+        }
+        .product img {
+          width: 160px;
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Menvo</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="./product.html">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2 style="font-size: 36px; color: #00d9ff;">Welcome</h2>
+      <div class="product">
+        <img src="1.png" alt="Product" />
+      </div>
+      <p class="main-text">
+        Experience the next level of style, By Exploring our Website.
+      </p>
+    </main>
+
+    <footer>
+      © 2025 Menvo. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Optional JS Animation on scroll
+        window.addEventListener("scroll", () => {
+          const text = document.querySelector(".main-text");
+          if (window.scrollY > 100) {
+            text.style.transition = "0.5s";
+            text.style.transform = "scale(1.05)";
+          } else {
+            text.style.transform = "scale(1)";
+          }
+        });
+    </script>
+  </body>
+</html>
